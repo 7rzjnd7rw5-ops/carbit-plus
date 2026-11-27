@@ -1,4 +1,5 @@
 build/
 *.idsig
 keystore.jks
+CarbitPlus.apk
 .DS_Store

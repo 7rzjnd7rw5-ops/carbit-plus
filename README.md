@@ -54,6 +54,12 @@ H.264 的 P 帧依赖前帧，**中途抽帧会导致花屏断链**，所以这�
 
 仪表一次停拉实测可达 715ms，20 帧（0.67s）的队列顶不住就会永久等 IDR。这是把容量拉到 90 的直接原因。
 
+## 预编译包
+
+`dist/CarbitPlus-9.1-plus.apk`（`io.carbit.plus` / vc 201），由本仓库源码编译。
+
+注意：这份包的日志上传地址是占位值 `YOUR-NAS-HOST`，要用上传功能需自行改 `MainActivity.java` 里的 `DEF_URL` / `DEF_TOKEN` 后重编。
+
 ## 构建
 
 无 Gradle，直接用 build-tools 手工打包。需要 JDK、`aapt2/d8/zipalign/apksigner`、`android.jar`、`zxing.jar`。
