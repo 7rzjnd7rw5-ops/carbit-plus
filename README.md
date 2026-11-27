@@ -56,7 +56,9 @@ H.264 的 P 帧依赖前帧，**中途抽帧会导致花屏断链**，所以这�
 
 ## 预编译包
 
-`dist/CarbitPlus-9.1-plus.apk`（`io.carbit.plus` / vc 201），由本仓库源码编译。
+`dist/CarbitPlus-9.1-plus-oss.apk`（`io.carbit.plus.oss` / vc 201），由本仓库源码编译。
+
+包名与开发者自用的 `io.carbit.plus` 不同，**两者可以同时装在同一个手机上**，互不覆盖、互不影响。应用名显示为「极享 Plus OSS」。
 
 注意：这份包的日志上传地址是占位值 `YOUR-NAS-HOST`，要用上传功能需自行改 `MainActivity.java` 里的 `DEF_URL` / `DEF_TOKEN` 后重编。
 

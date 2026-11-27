@@ -24,6 +24,7 @@ echo "== 2/6 资源链接 =="
   --manifest "$ROOT/AndroidManifest.xml" \
   --java "$OUT/gen" \
   --auto-add-overlay \
+  --custom-package io.carbit.plus \
   "$OUT/res/resources.zip"
 
 echo "== 3/6 javac =="
