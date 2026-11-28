@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="io.carbit.plus.oss"
-    android:versionCode="201"
-    android:versionName="9.1-plus">
+    android:versionCode="204"
+    android:versionName="9.3-plus-oss">
 
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33" />
 

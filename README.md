@@ -54,9 +54,18 @@ H.264 的 P 帧依赖前帧，**中途抽帧会导致花屏断链**，所以这�
 
 仪表一次停拉实测可达 715ms，20 帧（0.67s）的队列顶不住就会永久等 IDR。这是把容量拉到 90 的直接原因。
 
+## 熄屏保活
+
+投影期间手机锁屏会把整个进程挂起，socket 跟着掉。这一层做了两件事，都能在面板上看到状态：
+
+- `KeepAliveService` 持 **WifiLock**（API 29+ 用 `WIFI_MODE_FULL_LOW_LATENCY`，失败退 `WIFI_MODE_FULL_HIGH_PERF`）+ `PARTIAL_WAKE_LOCK`
+- 灭屏后每 5 秒打一条 **熄屏观测**：取流字节/帧数、队列与已推帧数、网卡与 IPv4、系统省电白名单是否生效
+
+实测同一 Wi-Fi 下灭屏 56 秒不中断：CarWith 侧帧数 520 → 2175（≈29.5fps），已推 178 → 2166，全程无重连。注意系统省电策略仍可能单独掐掉，需把本应用加入「不受限制」白名单。
+
 ## 预编译包
 
-`dist/CarbitPlus-9.1-plus-oss.apk`（`io.carbit.plus.oss` / vc 201），由本仓库源码编译。
+`dist/CarbitPlus-9.3-plus-oss.apk`（`io.carbit.plus.oss` / vc 204），由本仓库源码编译。
 
 包名与开发者自用的 `io.carbit.plus` 不同，**两者可以同时装在同一个手机上**，互不覆盖、互不影响。应用名显示为「极享 Plus OSS」。
 
